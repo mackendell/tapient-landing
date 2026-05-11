@@ -1,83 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 
 export default function Nav() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
   return (
-    <nav
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        background: "rgba(253, 251, 247, 0.78)",
-        backdropFilter: "saturate(140%) blur(12px)",
-        WebkitBackdropFilter: "saturate(140%) blur(12px)",
-        borderBottom: "1px solid var(--border-subtle)",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          padding: "0 32px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          height: 64,
-        }}
-      >
+    <nav className="sticky top-0 z-50 bg-glass-fill backdrop-saturate-[140%] backdrop-blur-[12px] border-b border-border-subtle">
+      <div className="max-w-[1200px] mx-auto px-8 flex items-center justify-between h-16">
         {/* Logo */}
-        <Link href="#" style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 600, fontSize: 17, letterSpacing: "-0.01em", color: "var(--text-primary)", textDecoration: "none" }}>
-          <span
-            style={{
-              width: 28,
-              height: 28,
-              borderRadius: 8,
-              background: "var(--text-primary)",
-              display: "inline-grid",
-              placeItems: "center",
-              position: "relative",
-            }}
-          >
-            <span
-              style={{
-                width: 11,
-                height: 11,
-                borderRadius: "50%",
-                background: "var(--surface-base)",
-                boxShadow: "0 0 0 3px rgba(253,251,247,0.15)",
-                display: "block",
-              }}
-            />
-            <span
-              style={{
-                content: '""',
-                position: "absolute",
-                inset: -5,
-                borderRadius: "50%",
-                border: "1px solid var(--accent)",
-                opacity: 0.25,
-                animation: "ping-logo 2.8s ease-out infinite",
-              }}
-            />
+        <Link href="#" className="inline-flex items-center gap-2.5 font-semibold text-[17px] -tracking-[0.01em] text-ink no-underline">
+          <span className="w-7 h-7 rounded-lg bg-ink inline-grid place-items-center relative">
+            <span className="w-[11px] h-[11px] rounded-full bg-surface-base shadow-[0_0_0_3px_rgba(253,251,247,0.15)] block" />
+            <span className="absolute -inset-[5px] rounded-full border border-accent opacity-25 animate-[ping-logo_2.8s_ease-out_infinite]" />
           </span>
           <span>Tapient</span>
         </Link>
 
         {/* Desktop nav links */}
-        <ul
-          style={{
-            listStyle: "none",
-            margin: 0,
-            padding: 0,
-            display: "flex",
-            gap: 28,
-          }}
-          className="nav-links"
-        >
+        <ul className="hidden lg:flex list-none m-0 p-0 gap-7">
           {[
             ["Product", "#product"],
             ["How it works", "#how"],
@@ -88,14 +27,7 @@ export default function Nav() {
             <li key={href}>
               <Link
                 href={href}
-                style={{
-                  fontSize: 14,
-                  color: "var(--text-secondary)",
-                  textDecoration: "none",
-                  fontWeight: 500,
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-primary)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-secondary)")}
+                className="text-sm text-ink-secondary hover:text-ink no-underline font-medium transition-colors"
               >
                 {label}
               </Link>
@@ -104,44 +36,21 @@ export default function Nav() {
         </ul>
 
         {/* CTAs */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div className="flex items-center gap-3">
           <Link
             href="#community"
-            style={{ fontSize: 14, color: "var(--text-secondary)", textDecoration: "none", fontWeight: 500 }}
-            className="hide-sm"
+            className="hidden sm:inline text-sm text-ink-secondary no-underline font-medium"
           >
             GitHub
           </Link>
           <Link
             href="#waitlist"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              height: 40,
-              padding: "0 18px",
-              borderRadius: 10,
-              fontSize: 14,
-              fontWeight: 500,
-              background: "var(--accent)",
-              color: "#fff",
-              textDecoration: "none",
-              border: "1px solid transparent",
-              transition: "background .15s ease",
-              whiteSpace: "nowrap",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = "var(--accent-hover)")}
-            onMouseLeave={(e) => (e.currentTarget.style.background = "var(--accent)")}
+            className="inline-flex items-center gap-2 h-10 px-[18px] rounded-[10px] text-sm font-medium bg-accent hover:bg-accent-hover text-white no-underline border border-transparent transition-colors whitespace-nowrap"
           >
             Join waitlist
           </Link>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 820px) { .nav-links { display: none !important; } }
-        @media (max-width: 640px) { .hide-sm { display: none !important; } }
-      `}</style>
     </nav>
   );
 }

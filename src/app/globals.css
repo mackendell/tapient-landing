@@ -1,55 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  /* Surfaces — warm ivory */
-  --surface-base:     #FDFBF7;
-  --surface-raised:   #F8F3ED;
-  --surface-elevated: #EEEBE4;
-  --surface-overlay:  #E4E0D8;
+@theme {
+  --color-surface-base: #FDFBF7;
+  --color-surface-raised: #F8F3ED;
+  --color-surface-elevated: #EEEBE4;
+  --color-surface-overlay: #E4E0D8;
 
-  /* Borders */
-  --border-subtle:  rgba(120, 100, 70, 0.08);
-  --border-default: rgba(120, 100, 70, 0.14);
-  --border-strong:  rgba(120, 100, 70, 0.25);
+  --color-border-subtle: rgba(120, 100, 70, 0.08);
+  --color-border-default: rgba(120, 100, 70, 0.14);
+  --color-border-strong: rgba(120, 100, 70, 0.25);
 
-  /* Text */
-  --text-primary:   #1C1917;
-  --text-secondary: rgba(28, 25, 23, 0.62);
-  --text-tertiary:  rgba(28, 25, 23, 0.40);
-  --text-disabled:  rgba(28, 25, 23, 0.20);
+  --color-ink: #1C1917;
+  --color-ink-secondary: rgba(28, 25, 23, 0.62);
+  --color-ink-tertiary: rgba(28, 25, 23, 0.40);
+  --color-ink-disabled: rgba(28, 25, 23, 0.20);
 
-  /* Accent */
-  --accent:        #2554C7;
-  --accent-hover:  #1E3FA0;
-  --accent-soft:   rgba(37, 84, 199, 0.10);
-  --accent-softer: rgba(37, 84, 199, 0.05);
+  --color-accent: #2554C7;
+  --color-accent-hover: #1E3FA0;
+  --color-accent-soft: rgba(37, 84, 199, 0.10);
+  --color-accent-softer: rgba(37, 84, 199, 0.05);
 
-  /* Semantic */
-  --success:      #017057;
-  --success-soft: rgba(4, 120, 87, 0.10);
-  --warning:      #B45309;
-  --warning-soft: rgba(180, 83, 9, 0.10);
-  --error:        #B91C1C;
-  --info:         #4338CA;
+  --color-success: #017057;
+  --color-success-soft: rgba(4, 120, 87, 0.10);
+  --color-warning: #B45309;
+  --color-warning-soft: rgba(180, 83, 9, 0.10);
+  --color-error: #B91C1C;
+  --color-info: #4338CA;
 
-  /* Glass */
-  --glass-fill:   rgba(253, 251, 247, 0.75);
-  --glass-border: rgba(120, 100, 70, 0.10);
+  --color-glass-fill: rgba(253, 251, 247, 0.75);
+  --color-glass-border: rgba(120, 100, 70, 0.10);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: var(--surface-base);
-  color: var(--text-primary);
+  background-color: var(--color-surface-base);
+  color: var(--color-ink);
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "cv11", "ss01";
-  margin: 0;
-  padding: 0;
 }
 
 /* ─── Keyframe animations ─── */
