@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(cp \"C:\\\\Users\\\\macke\\\\.claude\\\\projects\\\\C--Users-macke-Tapient\\\\2787b236-4c1a-4cb8-ae17-9cf243458e6c\\\\tool-results\\\\webfetch-1777132164012-rtclx7.bin\" /tmp/design.gz)",
+      "Bash(gunzip -c /tmp/design.gz)",
+      "Read(//tmp/**)",
+      "Bash(tar -t)",
+      "Bash(gunzip -c design.gz)",
+      "Bash(tar -x)"
+    ]
+  }
+}

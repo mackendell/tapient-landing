@@ -92,31 +92,17 @@ export function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-[72px] items-center">
           {/* Left */}
           <div>
-            <Eyebrow>Mobile AI agents · Private beta</Eyebrow>
             <h1 className="mt-5 mb-5 text-[clamp(40px,5.2vw,64px)] leading-[1.02] -tracking-[0.025em] font-bold">
-              Turn your phone <br />into an{" "}
-              <span className="text-accent">agent.</span>
+              Native agent <br />on{" "}
+              <span className="text-accent">palm.</span>
             </h1>
             <p className="text-lg leading-relaxed text-ink-secondary max-w-[520px] mb-7">
-              Tapient is a mobile AI agent that runs on your Android — no PC, no server, no developer setup.
-              It drives your apps and the web the way you do, so it can handle the daily stuff: claim vouchers,
-              chase refunds, book the flight, run the errand.
+              Tapient is a mobile AI agent that runs on your mobile device — no difficult setup.
             </p>
             <div className="flex gap-3 items-center flex-wrap">
               <a href="#waitlist" className="inline-flex items-center gap-2 h-12 px-[22px] rounded-xl text-[15px] font-medium bg-accent hover:bg-accent-hover text-white no-underline border border-transparent transition-colors">
                 Join waitlist →
               </a>
-              <a href="#how" className="inline-flex items-center gap-2 h-12 px-[22px] rounded-xl text-[15px] font-medium bg-transparent text-ink no-underline border border-border-default hover:border-border-strong transition-all">
-                See how it works
-              </a>
-            </div>
-            <div className="flex gap-6 mt-9 text-ink-tertiary text-xs items-center flex-wrap">
-              {["Android 10+", "Works across your apps", "Browses the web", "Installs what it needs"].map((m, i, arr) => (
-                <span key={m} className="contents">
-                  <span>{m}</span>
-                  {i < arr.length - 1 && <span className="w-px h-3 bg-border-default inline-block" />}
-                </span>
-              ))}
             </div>
           </div>
 
@@ -124,7 +110,7 @@ export function Hero() {
           <div className="relative grid place-items-center p-4">
             <div className="absolute -top-1 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ink text-surface-base text-[11px] font-medium tracking-[0.02em] shadow-[0_6px_16px_-6px_rgba(28,25,23,0.4)] z-[5] whitespace-nowrap animate-[tp-fadein_600ms_ease_800ms_both]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_0_3px_rgba(74,222,128,0.25)]" />
-              Try it — tap a starter prompt
+              Try it — tap 'Grab vouchers on Shop'
             </div>
             <PhonePrototype />
           </div>
@@ -160,11 +146,11 @@ export function Problem() {
   return (
     <section id="problem" className="py-24">
       <div className="max-w-[1200px] mx-auto px-8">
-        <SectionHead eyebrow="The gap" dotColor="var(--color-warning)"
-          title={<>Mobile AI agents are either<br />too hard, too tethered, or too narrow.</>}
-          subtitle="Today's agents are powerful in demos but awkward in real life. Most need a developer to set them up, a PC to host them, or a specific phone to run on — and even then, they usually can't operate across the apps that matter on your device."
+        <SectionHead eyebrow="The gap" dotColor="var(--color-warning)" 
+          title={<>Mobile AI agents are either<br />too hard, too restricted, or too limited.</>}
+          subtitle="Today's agents are powerful in demos but awkward in use. Entry barrier, maintenance and mostly limited to desktop."
         />
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 pt-4">
           {problems.map((p) => (
             <Card key={p.num}>
               <div className="text-warning text-xs font-medium mb-3.5 flex items-center gap-2">
@@ -306,9 +292,10 @@ export function HowItWorks() {
               p: "It taps, types, and scrolls across apps and the browser — narrating what it's doing so you can intervene anytime.",
               visual: (
                 <div className="flex gap-1.5 flex-wrap">
-                  <Chip>Chrome</Chip>
+                  <Chip>ANA</Chip>
+                  <Chip>Google Flight</Chip>
                   <Chip>Skyscanner</Chip>
-                  <Chip>Singapore Air</Chip>
+                  <Chip>Singapore Airline</Chip>
                   <Chip active>+2 more</Chip>
                 </div>
               ),

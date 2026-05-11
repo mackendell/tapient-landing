@@ -39,7 +39,7 @@ const si = (s: Step) => STEP_IDX.indexOf(s);
 const SUGGESTIONS = [
   "Grab vouchers on Shop",
   "Book a trip to watch WC2026 final",
-  "Maintain my Duolingo streak",
+  "Cheapest ride from airport to home",
 ];
 
 // ─── Small SVG icons ─────────────────────────────────────────
