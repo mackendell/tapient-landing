@@ -498,28 +498,165 @@ function MockShoppingApp({
   );
 }
 
-// ─── Home Screen (when opening app) ──────────────────────────
-function HomeScreen({ findingApp }: { findingApp: boolean }) {
-  const apps = ["📷", "🎵", "📧", "🗺️", "💬", "📰", "🏦", "🛒", "⚙️", "🎮", "📅", "🔍"];
+// ─── Pixel-style app icon ────────────────────────────────────
+function PixelAppIcon({ bg, emoji, label, highlight }: { bg: string; emoji: string; label: string; highlight?: boolean }) {
   return (
-    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)" }}>
-      <div style={{ padding: "52px 20px 20px", color: "#fff" }}>
-        <div style={{ fontFamily: FONT, fontSize: 13, opacity: 0.6, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 2 }}>Friday, Apr 25</div>
-        <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 44, lineHeight: 1 }}>9:41</div>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, position: "relative" }}>
+      <div style={{
+        width: 52, height: 52, borderRadius: 16, background: bg,
+        display: "grid", placeItems: "center", fontSize: 22,
+        border: highlight ? "2px solid #2554C7" : "none",
+        boxShadow: highlight
+          ? "0 0 16px rgba(37,84,199,0.5)"
+          : "0 1px 3px rgba(0,0,0,0.15)",
+        animation: highlight ? "tp-fadein 0.5s ease" : "none",
+        transition: "all 0.3s ease",
+      }}>
+        {emoji}
       </div>
-      <div style={{ padding: "0 16px", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14 }}>
-        {apps.map((emoji, i) => (
-          <div key={i} style={{
-            aspectRatio: "1", background: "rgba(255,255,255,0.12)", borderRadius: 18,
-            display: "grid", placeItems: "center", fontSize: 24,
-            border: findingApp && emoji === "🛒" ? "2px solid #2554C7" : "none",
-            boxShadow: findingApp && emoji === "🛒" ? "0 0 16px rgba(37,84,199,0.5)" : "none",
-            animation: findingApp && emoji === "🛒" ? "tp-fadein 0.5s ease" : "none",
-            transition: "all 0.3s ease",
-          }}>
-            {emoji}
-          </div>
+      {highlight && (
+        <div style={{
+          position: "absolute", top: -4, left: -4, right: -4, bottom: 12,
+          borderRadius: 20, border: "2px solid #2554C7",
+          animation: "ping-step 1s ease-out infinite", pointerEvents: "none",
+        }} />
+      )}
+      <span style={{
+        fontFamily: FONT, fontSize: 10, color: "#fff", textAlign: "center",
+        textShadow: "0 1px 3px rgba(0,0,0,0.6)", lineHeight: 1.1,
+        maxWidth: 60, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+      }}>{label}</span>
+    </div>
+  );
+}
+
+// ─── Google "G" logo SVG ─────────────────────────────────────
+function GoogleG({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+      <path d="M5.84 14.09A6.97 6.97 0 0 1 5.48 12c0-.72.13-1.43.36-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+    </svg>
+  );
+}
+
+// ─── Home Screen (Pixel-style) ──────────────────────────────
+function HomeScreen({ findingApp }: { findingApp: boolean }) {
+  const apps: { emoji: string; label: string; bg: string }[] = [
+    { emoji: "📷", label: "Camera", bg: "#2D2D2D" },
+    { emoji: "🎵", label: "YT Music", bg: "#FF0000" },
+    { emoji: "📧", label: "Gmail", bg: "#FFFFFF" },
+    { emoji: "🗺️", label: "Maps", bg: "#FFFFFF" },
+    { emoji: "💬", label: "Messages", bg: "#1A73E8" },
+    { emoji: "📰", label: "News", bg: "#FFFFFF" },
+    { emoji: "🏦", label: "Pay", bg: "#FFFFFF" },
+    { emoji: "🛒", label: "Shop", bg: "#FFFFFF" },
+    { emoji: "⚙️", label: "Settings", bg: "#3C4043" },
+    { emoji: "🎮", label: "Play", bg: "#FFFFFF" },
+    { emoji: "📅", label: "Calendar", bg: "#FFFFFF" },
+    { emoji: "🔍", label: "Search", bg: "#FFFFFF" },
+  ];
+
+  const dock: { emoji: string; label: string; bg: string }[] = [
+    { emoji: "📞", label: "Phone", bg: "#1A73E8" },
+    { emoji: "💬", label: "Messages", bg: "#1A73E8" },
+    { emoji: "🌐", label: "Chrome", bg: "#FFFFFF" },
+    { emoji: "📷", label: "Camera", bg: "#2D2D2D" },
+    { emoji: "✉️", label: "Gmail", bg: "#FFFFFF" },
+  ];
+
+  return (
+    <div style={{
+      position: "absolute", inset: 0, overflow: "hidden",
+      background: "linear-gradient(170deg, #1B3A5C 0%, #2E5C8A 30%, #4A90C4 60%, #A8D4F0 100%)",
+    }}>
+      {/* At a Glance widget */}
+      <div style={{ padding: "58px 24px 0", color: "#fff" }}>
+        <div style={{
+          fontFamily: FONT, fontSize: 22, fontWeight: 400, lineHeight: 1.3,
+          textShadow: "0 1px 4px rgba(0,0,0,0.25)",
+        }}>
+          <span>Friday, Apr 25</span>
+        </div>
+        <div style={{
+          fontFamily: FONT, fontSize: 14, opacity: 0.85, marginTop: 4,
+          display: "flex", alignItems: "center", gap: 6,
+          textShadow: "0 1px 4px rgba(0,0,0,0.25)",
+        }}>
+          <span>☀️</span>
+          <span>28°</span>
+          <span style={{ opacity: 0.5 }}>·</span>
+          <span>Singapore</span>
+        </div>
+      </div>
+
+      {/* App grid */}
+      <div style={{
+        padding: "28px 22px 0",
+        display: "grid", gridTemplateColumns: "repeat(4,1fr)",
+        gap: "20px 0", justifyItems: "center",
+      }}>
+        {apps.map((app, i) => (
+          <PixelAppIcon
+            key={i}
+            emoji={app.emoji}
+            label={app.label}
+            bg={app.bg}
+            highlight={findingApp && app.label === "Shop"}
+          />
         ))}
+      </div>
+
+      {/* Bottom area */}
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
+        {/* Google search bar */}
+        <div style={{ padding: "0 24px", marginBottom: 16 }}>
+          <div style={{
+            height: 50, borderRadius: 28,
+            background: "rgba(32,33,36,0.65)", backdropFilter: "blur(20px)",
+            display: "flex", alignItems: "center", padding: "0 14px",
+            boxShadow: "0 1px 3px rgba(0,0,0,0.2)",
+          }}>
+            <div style={{ width: 32, height: 32, borderRadius: 16, display: "grid", placeItems: "center" }}>
+              <GoogleG />
+            </div>
+            <div style={{ flex: 1 }} />
+            <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+              <svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="rgba(255,255,255,0.85)"/>
+                <path d="M19 10v1a7 7 0 0 1-14 0v-1" stroke="rgba(255,255,255,0.85)" strokeWidth="1.6" strokeLinecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Dock */}
+        <div style={{
+          padding: "10px 16px 28px",
+          background: "rgba(0,0,0,0.15)",
+          borderRadius: "20px 20px 0 0",
+          display: "flex", justifyContent: "space-around", alignItems: "center",
+        }}>
+          {dock.map((app, i) => (
+            <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+              <div style={{
+                width: 48, height: 48, borderRadius: 14, background: app.bg,
+                display: "grid", placeItems: "center", fontSize: 20,
+                boxShadow: "0 1px 3px rgba(0,0,0,0.15)",
+              }}>
+                {app.emoji}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom gesture bar */}
+        <div style={{
+          position: "absolute", bottom: 8, left: "50%", transform: "translateX(-50%)",
+          width: 134, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.5)",
+        }} />
       </div>
     </div>
   );
@@ -628,12 +765,35 @@ function Tapient() {
       setExtState({ scroll: 0, highlight: null, finding: true, view: "home", claimedCount: 0, claimingIndex: -1 });
       setStep(si("open_app"));
     }, 1200);
+    const tTap = 2600;
     setTimeout(() => {
+      setExtState({ scroll: 0, highlight: "vouchers", finding: false, view: "home", claimedCount: 0, claimingIndex: -1 });
+      setStep(si("tapping"));
+    }, tTap);
+    const tClaiming = tTap + 1100;
+    setTimeout(() => {
+      setExtState({ scroll: 0, highlight: null, finding: false, view: "vouchers", claimedCount: 0, claimingIndex: 0 });
+      setStep(si("claiming"));
+    }, tClaiming);
+    const total = 5;
+    const claimStart = tClaiming + 600;
+    const interval = 750;
+    for (let i = 0; i < total; i++) {
+      const tHighlight = claimStart + i * interval;
+      const tClaim = tHighlight + 380;
+      if (i > 0) {
+        setTimeout(() => setExtState((s) => ({ ...s, claimingIndex: i })), tHighlight);
+      }
+      setTimeout(() => {
+        setExtState((s) => ({ ...s, claimedCount: i + 1, claimingIndex: i + 1 < total ? i + 1 : -1 }));
+      }, tClaim);
+    }
+    const tDone = claimStart + total * interval + 700;
+    setTimeout(() => {
+      setShowExternal(false);
       setExtState({ scroll: 0, highlight: null, finding: false, view: "home", claimedCount: 0, claimingIndex: -1 });
-      setStep(si("scrolling"));
-    }, 2600);
-    setTimeout(() => setExtState((s) => ({ ...s, scroll: 80 })), 3400);
-    setTimeout(() => setStep(si("asking_page")), 4400);
+      setStep(si("result"));
+    }, tDone);
   }, []);
 
   const answerVoucherPage = useCallback(() => {
@@ -701,7 +861,6 @@ function Tapient() {
     if (step === si("no_app")) return <PromptInput state="analyze" hint="Searching for Shop…" hintIcon={<IcEye />} onStop={stopFlow} />;
     if (step === si("resume")) return <PromptInput state="analyze" hint="Looking for Shop…" hintIcon={<IcEye />} onStop={stopFlow} />;
     if (step === si("open_app")) return <PromptInput state="open" hint="Opening Shop" hintIcon={<IcHand />} onStop={stopFlow} />;
-    if (step === si("scrolling")) return <PromptInput state="scroll" hint="Scrolling down" hintIcon={<IcScroll />} onStop={stopFlow} />;
     if (step === si("asking_page")) return <PromptInput state="running" onStop={stopFlow} />;
     if (step === si("tapping")) return <PromptInput state="tap" hint='Tapping "Voucher Hub"' hintIcon={<IcHand />} onStop={stopFlow} />;
     if (step === si("claiming")) return (
@@ -718,14 +877,16 @@ function Tapient() {
     <div style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", background: C.bg }}>
       <StatusBar />
 
-      {/* Menu button */}
-      <button onClick={() => setMenuOpen(true)} aria-label="Menu" style={{
-        position: "absolute", left: 20, top: 64, width: 42, height: 42, borderRadius: 21,
-        background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 8px 32px rgba(15,23,42,0.08)",
-        display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: 0, zIndex: 25,
-      }}>
-        <IcMenu />
-      </button>
+      {/* Menu button — hidden when external app overlay is visible */}
+      {!(showExternal && step !== si("resume")) && (
+        <button onClick={() => setMenuOpen(true)} aria-label="Menu" style={{
+          position: "absolute", left: 20, top: 64, width: 42, height: 42, borderRadius: 21,
+          background: C.white, border: `1px solid ${C.border}`, boxShadow: "0 8px 32px rgba(15,23,42,0.08)",
+          display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: 0, zIndex: 25,
+        }}>
+          <IcMenu />
+        </button>
+      )}
 
       {/* Greeting */}
       {step === 0 && (
@@ -763,7 +924,7 @@ function Tapient() {
                 User wants to grab all vouchers from an app called Shop.
               </AILine>
             )}
-            {step >= 2 && step < si("perm_all_done") && (
+            {step >= 2 && (
               <AIText>Got it — you'd like to grab all vouchers available on the app called Shop.</AIText>
             )}
             {step >= si("perm_all_done") && (
@@ -834,7 +995,11 @@ function Tapient() {
       )}
 
       {/* Input bar */}
-      <div style={{ position: "absolute", left: 20, right: 20, bottom: 30, zIndex: 10 }}>
+      <div style={{
+        position: "absolute", left: 0, right: 0, bottom: 0, zIndex: 10,
+        padding: showExternal && step !== si("resume") ? "0 20px 12px" : "0 20px 30px",
+        background: showExternal && step !== si("resume") ? "#fff" : "transparent",
+      }}>
         {renderInput()}
       </div>
 
