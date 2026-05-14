@@ -13,6 +13,7 @@ import {
   FinalCTA,
   Footer,
   ScrollReveal,
+  BackToTop,
 } from "@/components/Sections";
 
 export default function Home() {
@@ -34,6 +35,7 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
